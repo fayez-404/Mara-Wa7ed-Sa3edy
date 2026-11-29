@@ -1,0 +1,19 @@
+[project]
+name = "mara-wa7ed-sa3edy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "youssef fayez", email = "kassemfayez7@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "pygame-ce>=2.5.8",
+]
+
+[project.scripts]
+mara-wa7ed-sa3edy = "mara_wa7ed_sa3edy:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
