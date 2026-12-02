@@ -1,2 +1,4 @@
-def main() -> None:
-    print("Hello from mara-wa7ed-sa3edy!")
+from mara_wa7ed_sa3edy.settings import *
+from mara_wa7ed_sa3edy.player import *
+from mara_wa7ed_sa3edy.groups import AllSprites
+from mara_wa7ed_sa3edy.sprites import *
