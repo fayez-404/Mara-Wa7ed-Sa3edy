@@ -8,16 +8,10 @@ class Game :
         self.all_sprites = AllSprites()
         self.collide_sprites = pygame.sprite.Group()
         self.clock = pygame.time.Clock()
-
+        
         self.setup()
 
     def setup(self):
-        self.setup_map()
-        
-        
-
-        
-    def setup_map(self):
         map = load_pygame(join("data","maps","world.tmx"))
         for obj in map.get_layer_by_name("Ground").tiles():
             Ground(obj[2],(obj[0]*TILE_WIDTH,obj[1]*TILE_WIDTH),self.all_sprites)
@@ -27,13 +21,20 @@ class Game :
 
         for obj in map.get_layer_by_name("Collisions"):
             CollisionSprite((obj.width,obj.height),(obj.x,obj.y),(self.collide_sprites))
-
+        
+        self.grid = initialize_grid_of_the_map((0,0),(53*TILE_WIDTH,51*TILE_WIDTH),STEP_SIZE,self.collide_sprites)
+        
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Player":
-                main_character_surface = pygame.image.load(join("images","0.png"))
+                main_character_surface = pygame.image.load(join("images","0.png")).convert_alpha()
                 self.main_character = Player(main_character_surface,(obj.x,obj.y),400,self.collide_sprites,40,0,self.all_sprites)
-        
-        
+                
+
+        for obj in map.get_layer_by_name("Entities"):
+            if obj.name == "Enemy":
+                enemy_surface = pygame.image.load(join("images","enemy","0.png")).convert_alpha()
+                Enemy(enemy_surface,(obj.x,obj.y),400,self.main_character,self.collide_sprites,self.grid,self.all_sprites)
+
 
     def run(self):
         while(self.running):

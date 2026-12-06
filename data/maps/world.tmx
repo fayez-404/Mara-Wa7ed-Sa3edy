@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.10.1" orientation="orthogonal" renderorder="right-down" width="52" height="50" tilewidth="64" tileheight="64" infinite="0" nextlayerid="5" nextobjectid="175">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="52" height="50" tilewidth="64" tileheight="64" infinite="0" nextlayerid="5" nextobjectid="175">
  <tileset firstgid="1" source="../tilesets/world_tileset.tsx"/>
  <tileset firstgid="211" source="../tilesets/Objects.tsx"/>
  <layer id="1" name="Ground" width="52" height="50">
@@ -57,112 +57,10 @@
 </data>
  </layer>
  <objectgroup id="4" name="Entities">
-  <object id="38" name="Player" x="1693.33" y="1612">
-   <point/>
-  </object>
-  <object id="39" name="Enemy" x="1734.67" y="946.667">
-   <point/>
-  </object>
-  <object id="40" name="Enemy" x="2093.33" y="782.667">
-   <point/>
-  </object>
-  <object id="41" name="Enemy" x="2556" y="1042.67">
-   <point/>
-  </object>
-  <object id="42" name="Enemy" x="2460" y="1554.67">
-   <point/>
-  </object>
-  <object id="43" name="Enemy" x="2092" y="1152">
-   <point/>
-  </object>
-  <object id="44" name="Enemy" x="1230.67" y="758.667">
-   <point/>
-  </object>
-  <object id="45" name="Enemy" x="1032" y="626.667">
-   <point/>
-  </object>
-  <object id="46" name="Enemy" x="781.333" y="917.333">
-   <point/>
-  </object>
-  <object id="47" name="Enemy" x="953.333" y="752">
-   <point/>
-  </object>
-  <object id="48" name="Enemy" x="730.667" y="1146.67">
-   <point/>
-  </object>
-  <object id="49" name="Enemy" x="694.667" y="1648">
-   <point/>
-  </object>
-  <object id="50" name="Enemy" x="701.333" y="2222.67">
+  <object id="38" name="Player" x="1670.66" y="1864">
    <point/>
   </object>
   <object id="51" name="Enemy" x="929.333" y="1880">
-   <point/>
-  </object>
-  <object id="52" name="Enemy" x="1068" y="2208">
-   <point/>
-  </object>
-  <object id="53" name="Enemy" x="1380" y="2582.67">
-   <point/>
-  </object>
-  <object id="54" name="Enemy" x="1996" y="2478.67">
-   <point/>
-  </object>
-  <object id="55" name="Enemy" x="1796" y="2181.33">
-   <point/>
-  </object>
-  <object id="56" name="Enemy" x="2266.67" y="2376">
-   <point/>
-  </object>
-  <object id="57" name="Enemy" x="2198.67" y="2102.67">
-   <point/>
-  </object>
-  <object id="58" name="Enemy" x="2557.33" y="2090.67">
-   <point/>
-  </object>
-  <object id="59" name="Enemy" x="2261.33" y="1829.33">
-   <point/>
-  </object>
-  <object id="60" name="Enemy" x="2630.67" y="1706.67">
-   <point/>
-  </object>
-  <object id="61" name="Enemy" x="2381.33" y="1358.67">
-   <point/>
-  </object>
-  <object id="62" name="Enemy" x="684" y="2410.67">
-   <point/>
-  </object>
-  <object id="63" name="Enemy" x="789.333" y="2602.67">
-   <point/>
-  </object>
-  <object id="64" name="Enemy" x="1752" y="2620">
-   <point/>
-  </object>
-  <object id="65" name="Enemy" x="2104" y="2369.33">
-   <point/>
-  </object>
-  <object id="66" name="Enemy" x="2570.67" y="2196">
-   <point/>
-  </object>
-  <object id="67" name="Enemy" x="2432" y="1688">
-   <point/>
-  </object>
-  <object id="68" name="Enemy" x="1986.67" y="1429.33">
-   <point/>
-  </object>
-  <object id="69" x="1064" y="1513.33">
-   <point/>
-  </object>
-  <object id="70" x="1272" y="2018.67">
-   <point/>
-  </object>
-  <object id="71" x="1618.67" y="1912">
-   <point/>
-  </object>
-  <object id="72" x="1473.33" y="1220">
-   <point/>
-  </object>
-  <object id="73" x="1140" y="1122.67">
    <point/>
   </object>
  </objectgroup>
