@@ -12,8 +12,8 @@ class Enemy(pygame.sprite.Sprite):
 
         #path finding attributes
         self.grid = grid
-        self.path = [convert_to_screen(x,STEP_SIZE) for x in generate_path_bfs(self.rect.center,self.player.rect.center,STEP_SIZE,self.grid)[1:]]
-        self.path_cooldown_generation = 200
+        self.path = [convert_to_screen(x,STEP_SIZE) for x in generate_path_a_star(self.rect.center,self.player.rect.center,self.grid)[1:]]
+        self.path_cooldown_generation = 100
         self.path_generated_time = pygame.time.get_ticks()
         self.path_index = 0
 
@@ -22,10 +22,9 @@ class Enemy(pygame.sprite.Sprite):
 
         if current_time - self.path_generated_time >= self.path_cooldown_generation:
 
-            grid_path = generate_path_bfs(
+            grid_path = generate_path_a_star(
                 self.rect.center,
                 self.player.rect.center,
-                STEP_SIZE,
                 self.grid
             )
 
@@ -39,9 +38,9 @@ class Enemy(pygame.sprite.Sprite):
             self.path_generated_time = current_time
 
     def update(self,dt):
+        self.path_time()
         if self.path_index >= len(self.path):
             return
-        self.path_time()
         difference = pygame.Vector2(self.path[self.path_index]) - pygame.Vector2(self.rect.center) 
         if difference.length() <= self.speed*dt :
             self.rect.center = self.path[self.path_index]
