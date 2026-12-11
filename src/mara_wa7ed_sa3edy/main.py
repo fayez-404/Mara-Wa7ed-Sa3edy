@@ -45,6 +45,7 @@ class Game :
             self.display_surface.fill("black")
             self.all_sprites.update(dt)
             self.all_sprites.draw(self.main_character.rect.center)
+
             pygame.display.update()
         pygame.quit()
 
