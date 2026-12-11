@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="48" height="36" tilewidth="64" tileheight="64" infinite="0" nextlayerid="7" nextobjectid="148">
+ <tileset firstgid="1" source="../tilesets/indoor_tileset.tsx"/>
+ <tileset firstgid="239" source="../tilesets/stealth_objects.tsx"/>
+ <tileset firstgid="303" source="../tilesets/rugs.tsx"/>
+ <tileset firstgid="321" source="../tilesets/broken_glass.tsx"/>
+ <layer id="1" name="Ground" width="48" height="36">
+  <data encoding="csv">
+225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,226,
+20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,44,44,44,44,44,44,44,44,44,44,44,44,44,44,44,44,44,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,150,
+225,171,170,173,172,171,170,173,172,171,170,173,172,171,170,225,78,77,76,79,78,77,76,79,78,77,76,79,78,77,76,79,226,179,178,181,180,179,178,181,180,179,178,181,180,179,178,226,
+225,200,199,198,187,186,185,184,201,200,199,198,187,186,185,225,107,106,105,104,93,92,91,90,107,106,105,104,93,92,91,90,226,208,230,230,230,230,230,230,230,230,230,230,230,230,193,226,
+225,187,186,185,184,201,200,199,198,187,186,185,184,201,200,225,104,93,92,91,90,107,106,105,104,93,92,91,90,107,106,105,226,195,230,230,230,230,230,230,230,230,231,231,230,230,208,226,
+225,184,201,200,199,198,187,186,185,184,201,200,199,198,187,225,91,90,107,106,105,104,93,92,91,90,107,106,105,104,93,92,229,192,230,230,230,230,230,230,230,230,231,231,230,230,195,226,
+225,199,198,187,186,185,184,201,200,199,198,187,186,185,184,228,106,105,104,93,92,91,90,107,106,105,104,93,92,91,90,107,229,207,230,230,230,230,230,230,230,230,230,230,230,230,192,226,
+225,186,185,184,201,200,199,198,187,186,185,184,201,200,199,228,93,92,91,90,107,106,105,104,93,92,91,90,107,106,105,104,229,194,230,230,230,230,230,230,230,230,230,230,230,230,207,226,
+225,201,200,199,198,187,186,185,184,201,200,199,198,187,186,228,90,107,106,105,104,93,92,91,90,107,106,105,104,93,92,91,226,209,230,230,230,230,230,230,230,230,230,230,230,230,194,226,
+225,198,187,186,185,184,201,200,199,198,187,186,185,184,201,225,105,104,93,92,91,90,107,106,105,104,93,92,91,90,107,106,226,206,230,230,230,230,230,230,230,230,230,230,230,230,209,226,
+225,185,184,201,200,199,198,187,186,185,184,201,200,199,198,225,92,91,90,107,106,105,104,93,92,91,90,107,106,105,104,93,226,193,230,230,230,230,230,230,230,230,230,230,230,230,206,226,
+225,200,199,198,187,186,185,184,201,200,199,198,187,186,185,225,225,225,229,229,229,225,225,225,225,225,225,229,229,229,225,225,226,208,207,206,195,194,193,192,209,208,207,206,195,194,193,226,
+225,187,186,185,184,201,200,199,198,187,186,185,184,201,200,225,52,52,229,229,229,52,52,52,52,52,52,229,229,229,52,52,226,226,226,226,226,226,226,229,229,229,226,226,226,226,226,226,
+225,225,225,225,225,225,228,228,228,225,225,225,225,225,225,225,81,80,83,82,81,80,83,82,81,80,83,82,81,80,83,82,226,52,52,52,52,52,52,229,229,229,52,52,52,52,52,226,
+225,48,48,48,48,48,228,228,228,48,48,48,48,48,48,225,110,109,108,97,96,95,94,111,110,109,108,97,96,95,94,111,226,81,80,83,82,81,80,83,82,81,80,83,82,81,80,225,
+225,74,73,72,75,74,73,72,75,74,73,72,75,74,73,225,97,96,95,94,111,110,109,108,97,96,95,94,111,110,109,108,226,96,95,94,111,110,109,108,97,96,95,94,111,110,109,225,
+225,103,102,101,100,89,88,87,86,103,102,101,100,89,88,225,94,111,110,109,108,97,96,95,94,111,110,109,108,97,96,95,226,111,110,109,108,97,96,95,94,111,110,109,108,97,96,225,
+225,100,89,88,87,86,103,102,101,100,89,88,87,86,103,225,109,108,97,96,95,94,111,110,109,108,97,96,95,94,111,110,229,108,97,96,95,94,111,110,109,108,97,96,95,94,111,225,
+225,87,86,103,102,101,100,89,88,87,86,103,102,101,100,228,96,95,94,111,110,109,108,97,96,95,94,111,110,109,108,97,229,95,94,111,110,109,108,97,96,95,94,111,110,109,108,225,
+225,102,101,100,89,88,87,86,103,102,101,100,89,88,87,228,111,110,109,108,97,96,95,94,111,110,109,108,97,96,95,94,229,110,109,108,97,96,95,94,111,110,109,108,97,96,95,225,
+225,89,88,87,86,103,102,101,100,89,88,87,86,103,102,228,108,97,96,95,94,111,110,109,108,97,96,95,94,111,110,109,226,97,96,95,94,111,110,109,108,97,96,95,94,111,110,225,
+225,86,103,102,101,100,89,88,87,86,103,102,101,100,89,225,95,94,111,110,109,108,97,96,95,94,111,110,109,108,97,96,226,94,111,110,109,108,97,96,95,94,111,110,109,108,97,225,
+225,101,100,89,88,87,86,103,102,101,100,89,88,87,86,225,110,109,108,97,96,95,94,111,110,109,108,97,96,95,94,111,226,109,108,97,96,95,94,111,110,109,108,97,96,95,94,225,
+225,88,87,86,103,102,101,100,89,88,87,86,103,102,101,225,97,96,95,94,111,110,109,108,97,96,95,94,111,110,109,108,226,96,95,94,111,110,109,108,97,96,95,94,111,110,109,225,
+225,225,225,225,225,225,228,228,228,225,225,225,225,225,225,225,94,111,110,109,108,97,96,95,94,111,110,109,108,97,96,95,226,225,225,225,225,225,225,229,229,229,225,225,225,225,225,225,
+225,16,16,16,16,16,228,228,228,16,16,16,16,16,16,225,225,225,228,228,228,225,225,225,225,225,225,228,228,228,225,225,226,146,146,146,146,146,146,229,229,229,146,146,146,146,146,225,
+225,73,72,75,74,73,72,75,74,73,72,75,74,73,72,225,44,44,228,228,228,44,44,44,44,44,44,228,228,228,44,44,226,175,174,177,176,175,174,177,176,175,174,177,176,175,174,225,
+225,102,101,100,89,88,87,86,103,102,101,100,89,88,87,225,75,74,73,72,75,74,73,72,75,74,73,72,75,74,73,72,226,204,203,202,191,190,189,188,205,204,203,202,191,190,189,225,
+225,89,88,87,86,103,102,101,100,89,88,87,86,103,102,225,100,89,88,87,86,103,102,101,100,89,88,87,86,103,102,101,226,191,190,189,188,205,204,203,202,191,190,189,188,205,204,225,
+225,86,103,102,101,100,89,88,87,86,103,102,101,100,89,228,87,86,103,102,101,100,89,88,87,86,103,102,101,100,89,88,229,188,205,204,203,202,191,190,189,188,205,204,203,202,191,225,
+225,101,100,89,88,87,86,103,102,101,100,89,88,87,86,228,102,101,100,89,88,87,86,103,102,101,100,89,88,87,86,103,229,203,202,191,190,189,188,205,204,203,202,191,190,189,188,225,
+225,88,87,86,103,102,101,100,89,88,87,86,103,102,101,228,89,88,87,86,103,102,101,100,89,88,87,86,103,102,101,100,229,190,189,188,205,204,203,202,191,190,189,188,205,204,203,225,
+225,103,102,101,100,89,88,87,86,103,102,101,100,89,88,225,86,103,102,101,100,89,88,87,86,103,102,101,100,89,88,87,226,205,204,203,202,191,190,189,188,205,204,203,202,191,190,225,
+225,100,89,88,87,86,103,102,101,100,89,88,87,86,103,225,101,100,89,88,87,86,103,102,101,100,89,88,87,86,103,102,226,202,191,190,189,188,205,204,203,202,191,190,189,188,205,225,
+225,87,86,103,102,101,100,89,88,87,86,103,102,101,100,225,88,87,86,103,102,101,100,89,88,87,86,103,102,101,100,89,226,189,188,205,204,203,202,191,190,189,188,205,204,203,202,225,
+225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225,225
+</data>
+ </layer>
+ <objectgroup id="2" name="Rugs">
+  <object id="27" name="rug_round_striped" gid="317" x="224" y="2048" width="248" height="192">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="28" name="rug_runner_beige_h" gid="309" x="640" y="1952" width="256" height="64">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="29" name="rug_red_wave_h" gid="312" x="384" y="1248" width="256" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="30" name="rug_runner_olive_v" gid="308" x="96" y="1408" width="64" height="256">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="31" name="rug_runner_olive_h" gid="310" x="1088" y="256" width="256" height="64">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="32" name="rug_runner_beige_h" gid="309" x="1600" y="256" width="256" height="64">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="33" name="rug_red_dot_h" gid="314" x="1088" y="1024" width="256" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="34" name="rug_red_wave_v" gid="313" x="1120" y="1408" width="128" height="256">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="35" name="rug_red_dot_h" gid="314" x="1600" y="1504" width="256" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="36" name="rug_blue_fringed" gid="318" x="1280" y="2048" width="272" height="192">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="37" name="rug_beige_wave_h" gid="303" x="1696" y="2048" width="256" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="38" name="rug_round_beige_lg" gid="311" x="2464" y="1203.2" width="192" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="39" name="rug_runner_beige_v" gid="307" x="2163.2" y="1376" width="64" height="256">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="40" name="rug_beige_dot_v" gid="306" x="2240" y="2112" width="128" height="256">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="41" name="rug_bath_mint" gid="319" x="2656" y="2019.2" width="256" height="112">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="42" name="rug_round_grey_lg" gid="316" x="2176" y="608" width="192" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+  <object id="43" name="rug_red_dot_h" gid="314" x="2464" y="672" width="256" height="128">
+   <properties>
+    <property name="terrain" value="rug"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="3" name="BrokenGlass"/>
+ <objectgroup id="4" name="Objects">
+  <object id="55" name="window_wood_day" gid="285" x="224" y="184" width="192" height="120"/>
+  <object id="56" name="window_wood_day" gid="285" x="608" y="184" width="192" height="120"/>
+  <object id="57" name="kitchen_u_cream" gid="276" x="96" y="384" width="580" height="256"/>
+  <object id="59" name="fridge_dark" gid="280" x="768" y="359.2" width="128" height="244"/>
+  <object id="61" name="kitchen_island_cream" gid="277" x="256" y="760" width="484" height="184"/>
+  <object id="63" name="plant_pot_1" gid="291" x="76.8" y="772.8" width="60" height="120"/>
+  <object id="65" name="painting_sunset" gid="294" x="288" y="960" width="128" height="64"/>
+  <object id="66" name="painting_hills" gid="295" x="640" y="960" width="128" height="64"/>
+  <object id="67" name="table_dark_h" gid="250" x="416" y="1280" width="192" height="128"/>
+  <object id="69" name="fireplace_stone_lit" gid="244" x="96" y="1120" width="128" height="192"/>
+  <object id="71" name="lamp_tall_gold" gid="289" x="832" y="1112" width="64" height="184"/>
+  <object id="72" name="painting_ocean" gid="298" x="160" y="1704" width="160" height="104"/>
+  <object id="73" name="clock_wall" gid="297" x="704" y="1664" width="64" height="64"/>
+  <object id="74" name="sofa_beige_front" gid="239" x="96" y="1804.8" width="192" height="128"/>
+  <object id="76" name="plant_pot_2" gid="292" x="832" y="1800.8" width="64" height="124"/>
+  <object id="78" name="plant_pot_3" gid="293" x="76.8" y="2204" width="64" height="124"/>
+  <object id="80" name="bench_white" gid="275" x="640" y="2188.8" width="128" height="64"/>
+  <object id="82" name="window_wood_day" gid="285" x="1216" y="184" width="192" height="120"/>
+  <object id="83" name="window_wood_day" gid="285" x="1664" y="184" width="192" height="120"/>
+  <object id="84" name="bookshelf_med_dark" gid="262" x="1408" y="616" width="192" height="136"/>
+  <object id="86" name="plant_pot_1" gid="291" x="1036.8" y="248" width="60" height="120"/>
+  <object id="88" name="lamp_tall_white" gid="290" x="1932.8" y="303.2" width="64" height="188"/>
+  <object id="89" name="painting_sunset" gid="294" x="1472" y="832" width="128" height="64"/>
+  <object id="90" name="bookshelf_tall_dark" gid="258" x="1312" y="1248" width="192" height="192"/>
+  <object id="92" name="table_light_v" gid="249" x="1696" y="1248" width="112" height="192"/>
+  <object id="94" name="plant_pot_2" gid="292" x="1036.8" y="968.8" width="64" height="124"/>
+  <object id="96" name="plant_pot_3" gid="293" x="1932.8" y="1532" width="64" height="124"/>
+  <object id="98" name="fireplace_wood_lit" gid="247" x="1472" y="1856" width="128" height="192"/>
+  <object id="100" name="sofa_grey_front" gid="245" x="1312" y="2035.2" width="192" height="128"/>
+  <object id="102" name="coffee_table_wood" gid="255" x="1344" y="2124.8" width="128" height="64"/>
+  <object id="104" name="tv_stand_dark" gid="264" x="1056" y="1796" width="192" height="100"/>
+  <object id="106" name="lamp_tall_gold" gid="289" x="1932.8" y="1860.8" width="64" height="184"/>
+  <object id="107" name="window_grey_day" gid="286" x="2304" y="184" width="192" height="120"/>
+  <object id="108" name="stairs_gold_carpet" gid="288" x="2828.8" y="396" width="124" height="268"/>
+  <object id="109" name="goal_vault_chest" gid="302" x="2688" y="384" width="128" height="128"/>
+  <object id="110" name="cabinet_books_dark" gid="261" x="2400" y="487.2" width="192" height="180"/>
+  <object id="112" name="lamp_tall_white" gid="290" x="2131.2" y="303.2" width="64" height="188"/>
+  <object id="113" name="painting_ocean" gid="298" x="2240" y="936" width="160" height="104"/>
+  <object id="114" name="bookshelf_tall_wood" gid="259" x="2272" y="1248" width="192" height="192"/>
+  <object id="116" name="bookshelf_tall_white" gid="260" x="2656" y="1248" width="192" height="192"/>
+  <object id="118" name="armchair_beige" gid="243" x="2131.2" y="1043.2" width="128" height="128"/>
+  <object id="120" name="bed_double_red" gid="267" x="2400" y="1984" width="192" height="224"/>
+  <object id="122" name="wardrobe_dark" gid="270" x="2131.2" y="1888" width="192" height="256"/>
+  <object id="124" name="bathtub_water" gid="299" x="2688" y="2176" width="260" height="128"/>
+  <object id="126" name="vanity_dark" gid="274" x="2816" y="1808" width="128" height="176"/>
+ </objectgroup>
+ <objectgroup id="5" name="Collisions">
+  <object id="1" name="OuterWallTop" x="0" y="0" width="3072" height="128"/>
+  <object id="2" name="OuterWallBottom" x="0" y="2240" width="3072" height="64"/>
+  <object id="3" name="OuterWallLeft" x="0" y="128" width="64" height="2112"/>
+  <object id="4" name="OuterWallRight" x="3008" y="128" width="64" height="2112"/>
+  <object id="5" name="Wall" x="64" y="832" width="320" height="128"/>
+  <object id="6" name="Wall" x="576" y="832" width="384" height="128"/>
+  <object id="7" name="Wall" x="64" y="1536" width="320" height="128"/>
+  <object id="8" name="Wall" x="576" y="1536" width="384" height="128"/>
+  <object id="9" name="Wall" x="1024" y="704" width="128" height="128"/>
+  <object id="10" name="Wall" x="1344" y="704" width="384" height="128"/>
+  <object id="11" name="Wall" x="1920" y="704" width="128" height="128"/>
+  <object id="12" name="Wall" x="1024" y="1600" width="128" height="128"/>
+  <object id="13" name="Wall" x="1344" y="1600" width="384" height="128"/>
+  <object id="14" name="Wall" x="1920" y="1600" width="128" height="128"/>
+  <object id="15" name="Wall" x="2112" y="768" width="384" height="128"/>
+  <object id="16" name="Wall" x="2688" y="768" width="320" height="128"/>
+  <object id="17" name="Wall" x="2112" y="1536" width="384" height="128"/>
+  <object id="18" name="Wall" x="2688" y="1536" width="320" height="128"/>
+  <object id="19" name="Wall" x="960" y="128" width="64" height="256"/>
+  <object id="20" name="Wall" x="960" y="576" width="64" height="576"/>
+  <object id="21" name="Wall" x="960" y="1344" width="64" height="512"/>
+  <object id="22" name="Wall" x="960" y="2048" width="64" height="192"/>
+  <object id="23" name="Wall" x="2048" y="128" width="64" height="192"/>
+  <object id="24" name="Wall" x="2048" y="512" width="64" height="576"/>
+  <object id="25" name="Wall" x="2048" y="1280" width="64" height="576"/>
+  <object id="26" name="Wall" x="2048" y="2048" width="64" height="192"/>
+  <object id="58" name="Col_kitchen_u_cream" x="104" y="140" width="564" height="236"/>
+  <object id="60" name="Col_fridge_dark" x="776" y="147.2" width="112" height="208"/>
+  <object id="62" name="Col_kitchen_island_cream" x="264" y="592" width="468" height="160"/>
+  <object id="64" name="Col_plant_pot_1" x="80.8" y="692.8" width="52" height="76"/>
+  <object id="68" name="Col_table_dark_h" x="424" y="1168" width="176" height="104"/>
+  <object id="70" name="Col_fireplace_stone_lit" x="104" y="976" width="112" height="140"/>
+  <object id="75" name="Col_sofa_beige_front" x="104" y="1692.8" width="176" height="104"/>
+  <object id="77" name="Col_plant_pot_2" x="836" y="1716.8" width="56" height="80"/>
+  <object id="79" name="Col_plant_pot_3" x="80.8" y="2120" width="56" height="80"/>
+  <object id="81" name="Col_bench_white" x="644" y="2132.8" width="120" height="52"/>
+  <object id="85" name="Col_bookshelf_med_dark" x="1416" y="496" width="176" height="116"/>
+  <object id="87" name="Col_plant_pot_1" x="1040.8" y="168" width="52" height="76"/>
+  <object id="91" name="Col_bookshelf_tall_dark" x="1320" y="1080" width="176" height="160"/>
+  <object id="93" name="Col_table_light_v" x="1704" y="1072" width="96" height="168"/>
+  <object id="95" name="Col_plant_pot_2" x="1040.8" y="884.8" width="56" height="80"/>
+  <object id="97" name="Col_plant_pot_3" x="1936.8" y="1448" width="56" height="80"/>
+  <object id="99" name="Col_fireplace_wood_lit" x="1480" y="1712" width="112" height="140"/>
+  <object id="101" name="Col_sofa_grey_front" x="1320" y="1923.2" width="176" height="104"/>
+  <object id="103" name="Col_coffee_table_wood" x="1350" y="2068.8" width="116" height="52"/>
+  <object id="105" name="Col_tv_stand_dark" x="1064" y="1712" width="176" height="80"/>
+  <object id="111" name="Col_cabinet_books_dark" x="2408" y="331.2" width="176" height="148"/>
+  <object id="115" name="Col_bookshelf_tall_wood" x="2280" y="1080" width="176" height="160"/>
+  <object id="117" name="Col_bookshelf_tall_white" x="2664" y="1080" width="176" height="160"/>
+  <object id="119" name="Col_armchair_beige" x="2139.2" y="931.2" width="112" height="104"/>
+  <object id="121" name="Col_bed_double_red" x="2408" y="1776" width="176" height="200"/>
+  <object id="123" name="Col_wardrobe_dark" x="2139.2" y="1680" width="176" height="200"/>
+  <object id="125" name="Col_bathtub_water" x="2696" y="2064" width="244" height="104"/>
+  <object id="127" name="Col_vanity_dark" x="2824" y="1664" width="112" height="136"/>
+ </objectgroup>
+ <objectgroup id="6" name="Entities">
+  <object id="128" name="Player" x="288" y="2048">
+   <properties>
+    <property name="spawn" value="foyer"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="129" name="Enemy" x="1504" y="960">
+   <properties>
+    <property name="enemy_id" type="int" value="1"/>
+    <property name="role" value="chaser"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="130" name="Enemy" x="1440" y="288">
+   <properties>
+    <property name="enemy_id" type="int" value="2"/>
+    <property name="role" value="escape_blocker"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="131" name="Enemy" x="2464" y="960">
+   <properties>
+    <property name="enemy_id" type="int" value="3"/>
+    <property name="role" value="flanker"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="132" name="Enemy" x="1792" y="2048">
+   <properties>
+    <property name="enemy_id" type="int" value="4"/>
+    <property name="role" value="back_blocker"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="133" name="Goal" x="2688" y="256" width="128" height="128">
+   <properties>
+    <property name="goal_kind" value="extraction"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>
