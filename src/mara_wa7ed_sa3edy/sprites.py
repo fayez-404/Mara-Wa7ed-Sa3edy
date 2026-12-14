@@ -6,6 +6,20 @@ class Ground(pygame.sprite.Sprite):
         self.rect = self.image.get_frect(topleft=pos)
         self.ground = True
 
+class Rugs(pygame.sprite.Sprite):
+    def __init__(self,surf,pos,*groups):
+        super().__init__(*groups)
+        self.image = surf 
+        self.rect = self.image.get_frect(topleft=pos)
+        self.rug= True
+
+class BrokenGlass(pygame.sprite.Sprite):
+    def __init__(self,surf,pos,*groups):
+        super().__init__(*groups)
+        self.image = surf 
+        self.rect = self.image.get_frect(topleft=pos)
+        self.glass = True
+
 class Sprite(pygame.sprite.Sprite):
     def __init__(self,surf,pos,*groups):
         super().__init__(*groups)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="38" tilewidth="64" tileheight="64" infinite="0" nextlayerid="7" nextobjectid="272">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="38" tilewidth="64" tileheight="64" infinite="0" nextlayerid="7" nextobjectid="335">
  <tileset firstgid="1" source="../tilesets/indoor_tileset.tsx"/>
  <tileset firstgid="239" source="../tilesets/stealth_objects.tsx"/>
  <tileset firstgid="303" source="../tilesets/rugs.tsx"/>
@@ -128,7 +128,37 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="3" name="BrokenGlass"/>
+ <objectgroup id="3" name="BrokenGlass">
+  <object id="272" gid="321" x="381" y="1960" width="45" height="46"/>
+  <object id="274" gid="321" x="1505.5" y="1496" width="51" height="50"/>
+  <object id="276" gid="321" x="1556.5" y="1445" width="51" height="50"/>
+  <object id="331" gid="324" x="1825.33" y="2278" width="46.6667" height="50.6667"/>
+  <object id="332" gid="324" x="1586" y="1549.33" width="46.6667" height="50.6667"/>
+  <object id="333" gid="323" x="1948.67" y="1373.33" width="43.6667" height="42.6667"/>
+  <object id="334" gid="323" x="1740.67" y="1321.33" width="49" height="53.3333"/>
+  <object id="325" gid="321" x="222.75" y="1273" width="51" height="50"/>
+  <object id="326" gid="321" x="275.083" y="1202" width="51" height="50"/>
+  <object id="327" gid="321" x="273.75" y="1323.33" width="51" height="50"/>
+  <object id="328" gid="321" x="357.083" y="1314.67" width="51" height="50"/>
+  <object id="329" gid="321" x="410.25" y="1193.33" width="51" height="50"/>
+  <object id="293" gid="321" x="1909.75" y="2183" width="51" height="50"/>
+  <object id="295" gid="321" x="1959.42" y="2134" width="51" height="50"/>
+  <object id="330" gid="324" x="2002.67" y="2186" width="45.3333" height="42.6667"/>
+  <object id="301" gid="321" x="2489.75" y="1071" width="51" height="50"/>
+  <object id="305" gid="321" x="2542.25" y="1001" width="51" height="50"/>
+  <object id="306" gid="321" x="2597.25" y="978" width="51" height="50"/>
+  <object id="308" gid="321" x="2643.25" y="1008" width="51" height="50"/>
+  <object id="309" gid="321" x="1593.75" y="937" width="51" height="50"/>
+  <object id="311" gid="321" x="1672.75" y="971.333" width="51" height="50"/>
+  <object id="317" gid="321" x="657.083" y="767" width="51" height="50"/>
+  <object id="318" gid="321" x="534.75" y="685.333" width="51" height="50"/>
+  <object id="319" gid="321" x="758.75" y="752" width="51" height="50"/>
+  <object id="320" gid="321" x="875.417" y="760.667" width="51" height="50"/>
+  <object id="321" gid="321" x="724.25" y="665" width="51" height="50"/>
+  <object id="322" gid="321" x="816.583" y="519.333" width="51" height="50"/>
+  <object id="323" gid="321" x="789.917" y="594" width="51" height="50"/>
+  <object id="324" gid="321" x="887.917" y="658.667" width="51" height="50"/>
+ </objectgroup>
  <objectgroup id="4" name="Objects">
   <object id="190" name="painting_ocean" gid="298" x="192" y="1704" width="160" height="104"/>
   <object id="191" name="clock_wall" gid="297" x="608" y="1664" width="64" height="64"/>
@@ -212,7 +242,6 @@
   <object id="41" name="Wall" x="2304" y="704" width="448" height="64"/>
   <object id="42" name="Wall" x="2944" y="704" width="128" height="64"/>
   <object id="43" name="Wall" x="0" y="768" width="64" height="64"/>
-  <object id="44" name="Wall" x="832" y="768" width="832" height="64"/>
   <object id="45" name="Wall" x="1856" y="768" width="256" height="64"/>
   <object id="46" name="Wall" x="2240" y="768" width="512" height="64"/>
   <object id="47" name="Wall" x="2944" y="768" width="192" height="64"/>
@@ -399,5 +428,6 @@
     <property name="goal_kind" value="exit_door"/>
    </properties>
   </object>
+  <object id="280" gid="321" x="1634.5" y="1497.67" width="51" height="50"/>
  </objectgroup>
 </map>

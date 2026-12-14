@@ -17,14 +17,42 @@ class AllSprites(pygame.sprite.Group):
             if hasattr(sprite, "ground")
         ]
 
+        rugs_sprites = [
+            sprite for sprite in self.sprites()
+            if hasattr(sprite,"rug")
+        ]
+
+        broken_glass_sprites = [
+            sprite for sprite in self.sprites()
+            if hasattr(sprite,"glass")
+        ]
+
         object_sprites = [
             sprite for sprite in self.sprites()
-            if not hasattr(sprite, "ground")
+            if not hasattr(sprite, "ground") and not hasattr(sprite,"rug") and not hasattr(sprite,"glass")
         ]
 
         # Draw ground.
         for sprite in sorted(
             ground_sprites,
+            key=lambda sprite: sprite.rect.centery
+        ):
+            self.display_surface.blit(
+                sprite.image,
+                sprite.rect.topleft + target_pos
+            )
+
+        for sprite in sorted(
+            rugs_sprites,
+            key=lambda sprite: sprite.rect.centery
+        ):
+            self.display_surface.blit(
+                sprite.image,
+                sprite.rect.topleft + target_pos
+            )
+
+        for sprite in sorted(
+            broken_glass_sprites,
             key=lambda sprite: sprite.rect.centery
         ):
             self.display_surface.blit(

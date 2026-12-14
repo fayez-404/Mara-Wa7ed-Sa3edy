@@ -2,7 +2,7 @@ from mara_wa7ed_sa3edy import *
 from math import atan2,degrees,radians,ceil,floor
 
 class Enemy(pygame.sprite.Sprite):
-    def __init__(self,frames,pos,speed,player,collision_sprites,grid,shared_memory,*groups):
+    def __init__(self,frames,pos,speed,player,collision_sprites,grid,shared_memory,rugs,broken_glass,*groups):
         super().__init__(*groups)
         self.frames = frames 
         self.frame_index = 0
@@ -15,9 +15,15 @@ class Enemy(pygame.sprite.Sprite):
             self.rect.width-30,
             self.rect.height - 70
         )
-        self.speed = speed 
+        self.max_speed = speed 
+        self.speed = self.max_speed
         self.direction = pygame.Vector2(0,1)
+        
+        #groups 
         self.collision_sprites = collision_sprites
+        self.rugs = rugs 
+        self.broken_glass = broken_glass
+        
         self.player = player
         self.shared_memory = shared_memory
 
@@ -109,6 +115,20 @@ class Enemy(pygame.sprite.Sprite):
                 else :
                     if self.direction.y > 0 : self.rect.bottom = collision.rect.top
                     else : self.rect.top = collision.rect.bottom
+
+        walking_on_obstacle = False
+        for rug in self.rugs : 
+            if self.hitbox.colliderect(rug):
+                self.speed = self.max_speed * 0.6667
+                walking_on_obstacle = True
+
+        for glass in self.broken_glass : 
+            if self.hitbox.colliderect(glass):
+                self.speed = self.max_speed * 0.5
+                walking_on_obstacle = True
+
+        if not walking_on_obstacle : 
+            self.speed = self.max_speed
 
 
     def get_fov_points(self, ray_count=90):
