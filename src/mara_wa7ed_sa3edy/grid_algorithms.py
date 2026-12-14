@@ -48,7 +48,7 @@ def get_neighbors(node, grid):
     return neighbors
 
 
-def initialize_grid_of_the_map(start_position,end_position,step_size,collision_sprites):
+def initialize_grid_of_the_map(start_position,end_position,step_size,collision_sprites,rug_sprites,glass_sprites):
     converted_start_pos = convert_to_grid(start_position,step_size)
     converted_end_pos = convert_to_grid(end_position,step_size)
     grid = grid = [[0 for _ in range(converted_end_pos[1] -converted_start_pos[1])] for _ in range(converted_end_pos[0]-converted_start_pos[0])]
@@ -62,7 +62,12 @@ def initialize_grid_of_the_map(start_position,end_position,step_size,collision_s
             if pygame.sprite.spritecollide(traversing_sprite,collision_sprites,dokill=False):
                 grid[r][c] = 0
             else : 
-                grid[r][c] = 1
+                if pygame.sprite.spritecollide(traversing_sprite,glass_sprites,dokill=False):
+                    grid[r][c] = 2
+                elif pygame.sprite.spritecollide(traversing_sprite,rug_sprites,dokill=False):
+                    grid[r][c] = 1.5
+                else :
+                    grid[r][c] = 1
     return grid
 
 def reconstruct_path(parent, current):
