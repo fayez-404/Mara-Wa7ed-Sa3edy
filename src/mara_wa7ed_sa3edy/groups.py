@@ -66,11 +66,21 @@ class AllSprites(pygame.sprite.Group):
                 sprite.draw_fov(self.display_surface, target_pos)
 
         # Draw objects and characters.
-        for sprite in sorted(
+        sorted_objects = sorted(
             object_sprites,
             key=lambda sprite: sprite.rect.centery
-        ):
-            self.display_surface.blit(
-                sprite.image,
-                sprite.rect.topleft + target_pos
-            )
+        )
+        for sprite in sorted_objects:
+            if not getattr(sprite, "goal", False):
+                self.display_surface.blit(
+                    sprite.image,
+                    sprite.rect.topleft + target_pos
+                )
+
+        # Draw the goal marker above the exit door.
+        for sprite in sorted_objects:
+            if getattr(sprite, "goal", False):
+                self.display_surface.blit(
+                    sprite.image,
+                    sprite.rect.topleft + target_pos
+                )
