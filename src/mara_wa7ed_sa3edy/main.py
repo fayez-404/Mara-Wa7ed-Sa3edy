@@ -8,11 +8,21 @@ class Game :
         self.all_sprites = AllSprites()
         self.collide_sprites = pygame.sprite.Group()
         self.clock = pygame.time.Clock()
-        
+        self.shared_memory = SharedMemory()
         self.setup()
 
+    def load_enemy_frames(self):
+        self.enemy_frames = {'left':[],'right':[],'down':[],'up':[]}
+        for state in self.enemy_frames.keys():
+            for folder_path,sub_folders,frames in walk(join("images","sa3edy",state)):
+                for frame in sorted(frames,key=lambda name : int(name.split('.')[0])):
+                    surface = pygame.image.load(join(folder_path,frame)).convert_alpha()
+                    surface = pygame.transform.scale_by(surface, 0.60)
+                    self.enemy_frames[state].append(surface)
+    
     def setup(self):
-        map = load_pygame(join("data","maps","world.tmx"))
+        self.load_enemy_frames()
+        map = load_pygame(join("data","maps","world2.tmx"))
         for obj in map.get_layer_by_name("Ground").tiles():
             Ground(obj[2],(obj[0]*TILE_WIDTH,obj[1]*TILE_WIDTH),self.all_sprites)
 
@@ -22,7 +32,7 @@ class Game :
         for obj in map.get_layer_by_name("Collisions"):
             CollisionSprite((obj.width,obj.height),(obj.x,obj.y),(self.collide_sprites))
         
-        self.grid = initialize_grid_of_the_map((0,0),(53*TILE_WIDTH,51*TILE_WIDTH),STEP_SIZE,self.collide_sprites)
+        self.grid = initialize_grid_of_the_map((0,0),(64*TILE_WIDTH,64*TILE_WIDTH),STEP_SIZE,self.collide_sprites)
         
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Player":
@@ -32,8 +42,7 @@ class Game :
 
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Enemy":
-                enemy_surface = pygame.image.load(join("images","enemy","0.png")).convert_alpha()
-                Enemy(enemy_surface,(obj.x,obj.y),400,self.main_character,self.collide_sprites,self.grid,self.all_sprites)
+                Enemy(self.enemy_frames,(obj.x,obj.y),400,self.main_character,self.collide_sprites,self.grid,self.shared_memory,self.all_sprites)
 
 
     def run(self):
