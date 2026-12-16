@@ -1,19 +1,29 @@
 from mara_wa7ed_sa3edy import * 
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self,surf,pos,speed,collision_sprites,x_white_space,y_white_space,rugs,broken_glass,*groups):
+    def __init__(self,frames,pos,speed,collision_sprites,x_white_space,y_white_space,rugs,broken_glass,*groups):
 
         self.direction = pygame.Vector2()
         self.max_speed = speed
         self.speed = speed
+        
         #groups
         self.collision_sprites = collision_sprites
         self.rugs = rugs 
         self.broken_glass = broken_glass
+        
         super().__init__(*groups)
-        self.image = surf 
+        self.frames = frames 
+        self.frame_index = 0
+        self.state = "down"
+        self.image = self.frames[self.state][self.frame_index]
         self.rect = self.image.get_frect(center=pos)
-        self.hitbox = self.rect.inflate(-x_white_space,-y_white_space)
+        self.hitbox = pygame.Rect(
+            self.rect.left,
+            self.rect.top + y_white_space,
+            self.rect.width-x_white_space,
+            self.rect.height - y_white_space
+        )
 
     def process_direction(self):
         keys = pygame.key.get_pressed()
@@ -21,6 +31,16 @@ class Player(pygame.sprite.Sprite):
         self.direction.y = (keys[pygame.K_DOWN] or keys[pygame.K_s]) - (keys[pygame.K_UP] or keys[pygame.K_w])
         self.direction = self.direction.normalize() if self.direction.magnitude() > 0 else self.direction
 
+    def animation(self,dt):
+        if self.direction.x != 0 : self.state = 'right' if self.direction.x >0 else 'left'
+        if self.direction.y != 0 : self.state = 'down' if self.direction.y >0 else 'up'
+        if self.direction.magnitude() > 0 : 
+            self.frame_index += 7*dt 
+        else :
+            self.frame_index = 0
+
+        self.image = self.frames[self.state][int(self.frame_index) % len(self.frames[self.state])]
+    
     def collisions(self,direction):
         for collision in self.collision_sprites : 
             if self.hitbox.colliderect(collision):
@@ -57,3 +77,4 @@ class Player(pygame.sprite.Sprite):
 
     def update(self,dt):
         self.move(dt)
+        self.animation(dt)

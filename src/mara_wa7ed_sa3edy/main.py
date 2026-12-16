@@ -7,6 +7,7 @@ class Game:
     PLAYING = 'playing'
     WON = 'won'
     LOST = 'lost'
+    PATROL_START_EVENT = pygame.USEREVENT + 1
 
     def __init__(self):
         pygame.init()
@@ -23,6 +24,9 @@ class Game:
 
         self.clock = pygame.time.Clock()
         self.shared_memory = SharedMemory()
+        self.audio = AudioManager()
+        self.audio_alerted = False
+        self.start_sound_pending = False
         self.fonts = {}
         self.enemies = []
         self.goal_sprite = None
@@ -36,6 +40,7 @@ class Game:
         )
 
         self.load_enemy_frames()
+        self.load_player_frames()
         self.setup()
 
     def load_enemy_frames(self):
@@ -46,6 +51,15 @@ class Game:
                     surface = pygame.image.load(join(folder_path,frame)).convert_alpha()
                     surface = pygame.transform.scale_by(surface, 0.60)
                     self.enemy_frames[state].append(surface)
+
+    def load_player_frames(self):
+        self.player_frames = {'left':[],'right':[],'down':[],'up':[]}
+        for state in self.player_frames.keys():
+            for folder_path,sub_folders,frames in walk(join("images","player",state)):
+                for frame in sorted(frames,key=lambda name : int(name.split('.')[0])):
+                    surface = pygame.image.load(join(folder_path,frame)).convert_alpha()
+                    surface = pygame.transform.scale_by(surface, 0.70)
+                    self.player_frames[state].append(surface)
     
     def setup(self):
         self.enemies = []
@@ -72,8 +86,7 @@ class Game:
         
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Player":
-                main_character_surface = pygame.image.load(join("images","0.png")).convert_alpha()
-                self.main_character = Player(main_character_surface,(obj.x,obj.y),400,self.collide_sprites,40,0,self.rugs,self.broken_glass,self.all_sprites)
+                self.main_character = Player(self.player_frames,(obj.x,obj.y),400,self.collide_sprites,40,70,self.rugs,self.broken_glass,self.all_sprites)
 
         for obj in map.get_layer_by_name("Entities"):
             if obj.name == "Enemy":
@@ -155,16 +168,50 @@ class Game:
             self.setup()
 
         self.state = self.PLAYING
+        self.audio_alerted = False
+        self.audio.play_start()
+
+        start_delay = self.audio.start_sound_length_ms()
+        if start_delay > 0:
+            self.start_sound_pending = True
+            pygame.time.set_timer(self.PATROL_START_EVENT,start_delay,loops=1)
+        else:
+            self.start_sound_pending = False
+            self.audio.play_patrol()
+
+    def end_game(self,state):
+        self.state = state
+        self.audio_alerted = False
+        self.start_sound_pending = False
+        self.audio.stop_all()
 
     def check_game_status(self):
         if self.goal_sprite is not None and self.main_character.hitbox.colliderect(self.goal_sprite.rect):
-            self.state = self.WON
+            self.end_game(self.WON)
             return
 
         for enemy in self.enemies:
             if enemy.hitbox.colliderect(self.main_character.hitbox):
-                self.state = self.LOST
+                self.end_game(self.LOST)
                 return
+
+    def update_music(self):
+        if self.state != self.PLAYING:
+            return
+
+        alerted = any(
+            enemy.ai_state != enemy.PATROL
+            for enemy in self.enemies
+        )
+        if alerted == self.audio_alerted:
+            return
+
+        self.audio_alerted = alerted
+        if alerted:
+            self.start_sound_pending = False
+            self.audio.play_chasing()
+        else:
+            self.audio.play_patrol()
 
     def run(self):
         while(self.running):
@@ -180,10 +227,15 @@ class Game:
                             self.running = False
                         else:
                             self.start_game()
+                elif event.type == self.PATROL_START_EVENT:
+                    if self.state == self.PLAYING and self.start_sound_pending and not self.audio_alerted:
+                        self.start_sound_pending = False
+                        self.audio.play_patrol()
 
             if self.state == self.PLAYING:
                 self.all_sprites.update(dt)
                 self.check_game_status()
+                self.update_music()
 
             self.display_surface.fill((24, 21, 28))
 

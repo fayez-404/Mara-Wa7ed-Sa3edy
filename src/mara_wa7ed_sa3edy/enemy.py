@@ -59,10 +59,10 @@ class Enemy(pygame.sprite.Sprite):
         self.ai_state = self.PATROL
         self.investigate_target = None
         self.investigate_arrived_time = None
-        self.investigate_wait_time = 1500
-        self.investigation_radius = STEP_SIZE * 3
+        self.investigate_wait_time = 200
+        self.investigation_radius = STEP_SIZE * 7
         self.investigation_candidate_count = 12
-        self.investigation_candidate_wait_time = 750
+        self.investigation_candidate_wait_time = 200
         self.investigation_candidates = []
         self.investigation_attempted = set()
         self.investigation_phase = None
@@ -374,11 +374,14 @@ class Enemy(pygame.sprite.Sprite):
             self.rect.center = self.hitbox.center
 
     def animation(self,dt):
-        if self.direction.x != 0 : self.state = 'right' if self.direction.x >0 else 'left'
-        if self.direction.y != 0 : self.state = 'down' if self.direction.y >0 else 'up'
-        self.frame_index += 7*dt if self.is_moving else 0
-        self.image = self.frames[self.state][int(self.frame_index) % len(self.frames[self.state])]
-
+            if self.direction.x != 0 : self.state = 'right' if self.direction.x >0 else 'left'
+            if self.direction.y != 0 : self.state = 'down' if self.direction.y >0 else 'up'
+            if self.direction.magnitude() > 0 : 
+                self.frame_index += 7*dt 
+            else :
+                self.frame_index = 0
+            self.image = self.frames[self.state][int(self.frame_index) % len(self.frames[self.state])]
+    
     def update(self,dt):
         current_time = pygame.time.get_ticks()
         self.update_ai(current_time)
